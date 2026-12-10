@@ -35,14 +35,12 @@ class CustomHashTable:
         idx = self._hash(key)
         curr = self.buckets[idx]
 
-        # Cek apakah key sudah ada; jika ada, cukup perbarui valuenya tanpa resize
         while curr:
             if curr.key == key:
                 curr.value = value
                 return
             curr = curr.next
 
-        # Cek load factor sebelum menambah node baru
         if (self.size + 1) / self.capacity > self.load_factor_threshold:
             self._resize()
             idx = self._hash(key)
@@ -81,24 +79,20 @@ class CustomHashTable:
 
 if __name__ == "__main__":
     ht = CustomHashTable(initial_capacity=4)
-    # Threshold = 4 * 0.75 = 3. Memasukkan 4 item akan memicu resize ke kapasitas 8.
     ht.insert("/a.txt", "NodeA")
     ht.insert("/b.txt", "NodeB")
     ht.insert("/c.txt", "NodeC")
     assert ht.capacity == 4
 
-    # Update key lama saat di ambang batas tidak boleh memicu resize
     ht.insert("/a.txt", "NodeA_Updated")
     assert ht.capacity == 4
     assert ht.get("/a.txt") == "NodeA_Updated"
 
-    # Insert item ke-4 memicu resize ke 8
     ht.insert("/d.txt", "NodeD")
     assert ht.capacity == 8
     assert ht.size == 4
     assert ht.get("/b.txt") == "NodeB"
 
-    # Tes delete & lookup
     assert ht.delete("/b.txt") is True
     assert ht.get("/b.txt") is None
     assert ht.delete("/tidak_ada.txt") is False

@@ -6,13 +6,13 @@ class FSNode:
         FSNode._id_counter += 1
 
         self.name = name
-        self.node_type = node_type      # 'folder', 'file', atau 'symlink'
-        self.size = size                # 0 untuk folder/symlink, >= 0 untuk file
-        self.target_path = target_path  # Khusus symlink (path tujuan)
+        self.node_type = node_type      
+        self.size = size                
+        self.target_path = target_path 
 
-        self.children_bst = None        # Nanti diisi objek CustomBST jika node_type == 'folder'
-        self.parent = None              # Referensi ke FSNode induk
-        self.full_path = ""             # Path lengkap (misal: '/dokumen/tugas.pdf')
+        self.children_bst = None       
+        self.parent = None             
+        self.full_path = ""             
 
     def __repr__(self) -> str:
         return f"FSNode(id={self.node_id}, name='{self.name}', type='{self.node_type}', size={self.size})"

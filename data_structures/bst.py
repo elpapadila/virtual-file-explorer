@@ -23,7 +23,7 @@ class CustomBST:
         curr = self.root
         while True:
             if fs_node.name == curr.key:
-                return False  # Tolak nama duplikat
+                return False 
             elif fs_node.name < curr.key:
                 if curr.left is None:
                     curr.left = new_node
@@ -62,7 +62,6 @@ class CustomBST:
         if curr is None:
             return False
 
-        # Kasus 1 & 2: Node memiliki 0 atau 1 anak
         if curr.left is None or curr.right is None:
             replacement = curr.right if curr.left is None else curr.left
             if parent is None:
@@ -72,7 +71,6 @@ class CustomBST:
             else:
                 parent.right = replacement
         else:
-            # Kasus 3: Node memiliki 2 anak (cari inorder successor)
             succ_parent = curr
             succ = curr.right
             while succ.left is not None:
@@ -127,7 +125,6 @@ if __name__ == "__main__":
             self.name = name
 
     bst = CustomBST()
-    # 1. Uji 1.000 insert terurut (tidak boleh RecursionError)
     for i in range(1000):
         assert bst.insert(DummyNode(f"file_{i:04d}.txt")) is True
     assert bst.insert(DummyNode("file_0000.txt")) is False
@@ -136,14 +133,13 @@ if __name__ == "__main__":
     assert bst.search("file_0999.txt").name == "file_0999.txt"
     assert bst.visited_count == 1000
 
-    # 2. Uji kasus delete (0 anak, 1 anak, 2 anak)
     bst2 = CustomBST()
     for name in ["m", "e", "t", "c", "g", "p", "w"]:
         bst2.insert(DummyNode(name))
 
-    assert bst2.delete("c") is True   # 0 anak (leaf)
-    assert bst2.delete("m") is True   # 2 anak (root diganti successor 'p')
+    assert bst2.delete("c") is True
+    assert bst2.delete("m") is True
     assert bst2.root.key == "p"
     assert [n.name for n in bst2.inorder_traversal()] == ["e", "g", "p", "t", "w"]
-    assert bst2.delete("z") is False  # Tidak ditemukan
+    assert bst2.delete("z") is False 
     print("Semua unit test CustomBST berhasil!")
